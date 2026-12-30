@@ -87,7 +87,17 @@ The container job has `needs: test`, so a failed test blocks the build. Publishi
 
 Change bedrooms to zero to see the API return HTTP 422. The valid ranges are 400–4,000 sq ft, 1–6 bedrooms, 0–50 years and 0–40 km.
 
-## Enable CD when ready
+## Verify the live deployment
+
+The [live estimator](https://homevalue-y9tv.onrender.com/) runs on Render's free plan. Render builds the root Dockerfile directly from `main` after the GitHub checks pass. The optional Docker Hub steps in the workflow stay disabled for this setup.
+
+After a push to `main`, check [GitHub Actions](https://github.com/Adisri547/homevalue/actions) and run this in PowerShell from the same commit. It waits up to ten minutes for [the health endpoint](https://homevalue-y9tv.onrender.com/health) to report that commit, then sends a sample prediction.
+
+```powershell
+python smoke.py https://homevalue-y9tv.onrender.com --revision (git rev-parse HEAD) --wait 600
+```
+
+## Optional alternative using Docker Hub and an image-backed service
 
 Only enable these steps when you intend to publish the image and create a hosted service. Check the hosting plan and visibility before proceeding. Keep tokens and deploy hooks in GitHub Actions secrets.
 

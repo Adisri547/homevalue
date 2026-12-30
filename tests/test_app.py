@@ -15,6 +15,16 @@ def test_health():
     assert response.json()["revision"]
 
 
+def test_deployment_revision(monkeypatch):
+    monkeypatch.delenv("RENDER_GIT_COMMIT", raising=False)
+    monkeypatch.delenv("APP_REVISION", raising=False)
+    assert client.get("/health").json()["revision"] == "local"
+    monkeypatch.setenv("APP_REVISION", "docker-build")
+    assert client.get("/health").json()["revision"] == "docker-build"
+    monkeypatch.setenv("RENDER_GIT_COMMIT", "render-commit")
+    assert client.get("/health").json()["revision"] == "render-commit"
+
+
 def test_web_app():
     assert "Homevalue" in client.get("/").text
     for asset in ("style.css", "app.js", "house.svg"):

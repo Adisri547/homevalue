@@ -14,7 +14,6 @@ app = FastAPI(
 )
 app.mount("/static", StaticFiles(directory=static), name="static")
 model = train()
-revision = os.getenv("APP_REVISION", "local")
 
 
 class Home(BaseModel):
@@ -37,6 +36,7 @@ def index():
 
 @app.get("/health")
 def health():
+    revision = os.getenv("RENDER_GIT_COMMIT") or os.getenv("APP_REVISION") or "local"
     return {"status": "ok", "revision": revision}
 
 
