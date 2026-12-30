@@ -8,13 +8,9 @@ name: Homevalue CI and CD
 permissions:
   contents: read
 
-concurrency:
-  group: homevalue-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
-
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
@@ -32,7 +28,11 @@ jobs:
 
   container:
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    # Only serialize runs that can publish to the optional external registry.
+    concurrency:
+      group: ${{ github.ref == 'refs/heads/main' && vars.PUBLISH_IMAGE == 'true' && 'homevalue-release' || github.run_id }}
+      cancel-in-progress: false
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
