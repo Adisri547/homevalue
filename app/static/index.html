@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homevalue · House price estimator</title>
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/app.js"></script>
+</head>
+<body>
+<header>
+  <strong><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M1 13 15 2l14 11v15H18V17h-6v11H1Z" fill="#205b45"/><path d="m1 13 14-5 14 5-14-11Z" fill="#7ba67c"/></svg>Homevalue</strong>
+  <a href="/docs">API docs ↗</a>
+</header>
+<main>
+  <h1>House price estimator</h1>
+  <p>Adjust the property details to see how a model trained on simulated sales estimates a price.</p>
+  <section>
+    <form id="home">
+      <div class="row"><h2>Property details</h2><button type="reset">↺ Reset</button></div>
+      <label for="area_sqft">Floor area <output for="area_sqft"></output></label>
+      <input id="area_sqft" type="range" min="400" max="4000" step="25" value="1250" data-unit=" sq ft">
+      <label for="bedrooms">Bedrooms <output for="bedrooms"></output></label>
+      <input id="bedrooms" type="range" min="1" max="6" value="3" data-unit="">
+      <label for="age_years">Property age <output for="age_years"></output></label>
+      <input id="age_years" type="range" min="0" max="50" value="8" data-unit=" years">
+      <label for="distance_km">Distance to city centre <output for="distance_km"></output></label>
+      <input id="distance_km" type="range" min="0" max="40" step="0.5" value="5" data-unit=" km">
+    </form>
+    <article>
+      <div class="tag">Estimated price · INR</div>
+      <div aria-live="polite" role="status"><div id="price">…</div><div id="rate"></div></div>
+      <img src="/static/house.svg" alt="">
+    </article>
+  </section>
+  <details>
+    <summary>How accurate is this model?</summary>
+    <p id="metrics">Loading test results…</p>
+    <p>The model learns from fictional homes. It cannot tell you what a real property is worth.</p>
+  </details>
+</main>
+</body>
+</html>
